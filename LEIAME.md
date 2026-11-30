@@ -141,3 +141,8 @@ cabeçalhos repetidos em cada página, linhas de GRUPO/SUB-GRUPO e colunas deslo
 - Barra de abas fixa abaixo do topo: Painel · Contagem × estoque (ou Confronto 1ª × 2ª) · Resultado · Lançamentos · Produtos · Atividades · Códigos de barras · Planilha. Trocar de aba não empilha telas: "voltar" sai do gestor.
 - Painel: indicadores clicáveis (abrem a aba já filtrada), cartões das contagens e "Encerrar inventário". Os 8 cartões de navegação saíram.
 - Encerrar contagem com menos de 90% da base contada mostra aviso: os não contados valem zero e, na conferência, entram na lista.
+
+## Limite diário do Firebase (v3.9.9)
+- Plano gratuito (Spark): 50 mil leituras e 20 mil gravações por dia. Com ~4 mil produtos, cada aparelho que abre o inventário lê ~4 mil documentos; importar/apagar também conta. Estourando, o banco para até renovar (≈4h–5h, Brasília).
+- O app agora mostra uma faixa vermelha quando o limite estoura (antes era só "Erro de sincronização") e, na contagem, avisa quando a lista de produtos do aparelho está incompleta ("X de Y produtos carregados").
+- Para uso real com bases grandes: ativar o plano Blaze (paga só o que passar do gratuito; centavos por dia de inventário).

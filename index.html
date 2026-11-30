@@ -138,6 +138,7 @@ table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums;whi
 table.t tr.hl td{background:#fffaf0}
 .pos{color:#1d7a46;font-weight:700}.neg{color:var(--red);font-weight:700}
 
+.cotabar{background:#fdecec;color:#7f1d1d;border-bottom:1px solid #f5b5b5;padding:10px 16px;font-size:14px;line-height:1.45}.listaInc{background:#fff7e6;border:1px solid #f3c77a;color:#7a4b00;border-radius:10px;padding:10px 12px;font-size:14px}
 .gtabs{position:sticky;top:var(--topH,56px);z-index:28;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:2px;overflow-x:auto;padding:0 12px;scrollbar-width:none}.gtabs::-webkit-scrollbar{display:none}
 .gtabs button{border:0;background:none;padding:12px 14px 10px;font-weight:600;font-size:14px;color:#64748b;white-space:nowrap;cursor:pointer;border-bottom:3px solid transparent}
 .gtabs button.on{color:var(--navy);border-bottom-color:var(--teal)}.gtabs button:hover{color:var(--navy)}.gtabs .n{display:inline-block;margin-left:6px;background:#eef2f6;color:#475569;border-radius:99px;font-size:11.5px;padding:1px 7px}.gtabs button.on .n{background:#e3f4f1;color:#0f766e}
@@ -396,6 +397,7 @@ textarea.in{width:100%;min-height:150px;border:1px solid var(--line);border-radi
 <header class="top" id="top"></header>
 <div id="modebar"></div>
 <nav id="gtabs" class="gtabs" hidden></nav>
+<div id="cotaBar" class="cotabar" hidden></div>
 <main id="app"><div class="splash"><div class="spin"></div><div id="splashMsg">Abrindo o app…</div></div></main>
 
 <script>
@@ -422,7 +424,7 @@ const FIREBASE_CONFIG = {
   storageBucket: "...", messagingSenderId: "...", appId: "..."
 };
 */
-const APP_VERSION = '3.9.8';
+const APP_VERSION = '3.9.9';
 const LOGO_SVG = (c)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="1193.73 523.53 442.51 63.83"><path fill="${c}" d="M1322.09 527.20L1322.09 585.36L1285.64 585.36C1277.86 585.36 1272.00 582.79 1268.04 577.64C1264.19 572.63 1262.26 565.23 1262.26 555.45L1262.26 525.53L1281.53 525.53L1281.53 557.91C1281.53 560.590 1282.10 563.51 1283.55 565.51C1284.57 566.94 1286.11 567.89 1288.29 567.89L1302.82 567.89L1302.82 525.53L1322.09 525.53L1322.09 527.20"/><path fill="${c}" d="M1386.95 585.36L1359.85 585.36C1354.54 585.36 1349.94 584.96 1346.07 584.16C1342.09 583.34 1338.87 582.10 1336.40 580.43C1333.86 578.71 1331.94 576.46 1330.67 573.70C1329.42 570.99 1328.79 567.82 1328.79 564.16L1328.79 525.53L1348.06 525.53L1348.06 561.15C1348.06 561.71 1348.10 562.22 1348.18 562.69C1348.26 563.17 1348.37 563.61 1348.53 564.04C1349.12 565.67 1350.89 566.62 1352.92 567.16C1355.24 567.79 1357.91 567.89 1359.85 567.89L1388.62 567.89L1388.62 585.36L1386.95 585.36"/><path fill="${c}" d="M1606.60 543.00C1604.09 543.00 1601.97 543.14 1600.22 543.44C1598.56 543.72 1597.26 544.12 1596.33 544.64C1595.46 545.13 1594.80 545.70 1594.36 546.35C1594.29 546.46 1594.23 547.78 1594.17 547.89L1626.00 547.89L1626.00 563.01L1594.24 563.01C1594.30 563.13 1594.37 564.37 1594.45 564.48C1594.88 565.14 1595.50 565.73 1596.31 566.24C1597.14 566.77 1598.33 567.17 1599.86 567.45C1601.49 567.75 1603.52 567.89 1605.94 567.89L1634.25 567.89L1634.25 585.36L1605.94 585.36C1603.09 585.36 1600.43 585.25 1597.96 585.02C1595.49 584.79 1593.27 584.44 1591.31 583.99C1589.30 583.52 1587.49 582.95 1585.87 582.28C1584.22 581.59 1582.76 580.79 1581.51 579.88C1580.24 578.95 1579.14 577.92 1578.22 576.78C1577.30 575.64 1576.56 574.39 1576.01 573.04C1575.47 571.73 1575.07 570.33 1574.81 568.84C1574.55 567.36 1574.42 565.81 1574.42 564.16L1574.42 546.82C1574.42 545.20 1574.55 543.63 1574.83 542.12C1575.10 540.61 1575.51 539.19 1576.06 537.85C1576.63 536.46 1577.39 535.19 1578.34 534.04C1579.29 532.89 1580.42 531.86 1581.73 530.95C1583.02 530.06 1584.50 529.27 1586.18 528.59C1587.82 527.93 1589.66 527.37 1591.69 526.90C1593.70 526.45 1595.95 526.10 1598.46 525.88C1600.98 525.65 1603.69 525.53 1606.60 525.53L1634.25 525.53L1634.25 543.00L1606.60 543.00"/><path fill="${c}" d="M1412.92 585.36L1395.32 585.36L1395.32 543.00L1375.04 543.00L1375.04 525.53L1434.87 525.53L1434.87 543.00L1414.59 543.00L1414.59 585.36L1412.92 585.36"/><path fill="${c}" d="M1227.92 543.00C1225.32 543.00 1223.13 543.16 1221.36 543.48C1219.69 543.79 1218.40 544.23 1217.49 544.81C1216.63 545.35 1216.00 545.98 1215.59 546.68C1215.20 547.36 1215.00 548.15 1215.00 549.05L1215.00 561.20C1215.00 562.22 1215.15 563.14 1215.51 563.93C1215.85 564.68 1216.39 565.34 1217.17 565.89C1218.37 566.72 1220.05 567.22 1221.81 567.51C1223.67 567.820 1225.64 567.89 1227.26 567.89L1255.56 567.89L1255.56 585.36L1227.26 585.36C1224.41 585.36 1221.75 585.25 1219.28 585.02C1216.81 584.79 1214.59 584.44 1212.62 583.99C1207.23 582.74 1203.04 580.71 1200.16 577.51C1197.25 574.28 1195.73 569.95 1195.73 564.16L1195.73 546.82C1195.73 540.90 1197.31 536.54 1200.32 533.31C1203.27 530.13 1207.55 528.15 1213.01 526.90C1215.02 526.45 1217.27 526.10 1219.78 525.88C1222.30 525.65 1225.01 525.53 1227.92 525.53L1255.56 525.53L1255.56 543.00L1227.92 543.00"/><path fill="${c}" d="M1459.71 585.36L1441.57 585.36L1441.57 525.53L1461.44 525.53L1461.44 585.36L1459.71 585.36"/><path fill="#00AE9C" fill-rule="evenodd" d="M1560.97 525.53L1574.42 525.53L1567.69 539.04L1560.97 525.53"/><path fill="${c}" fill-rule="evenodd" d="M1554.38 525.53L1564.37 545.72L1544.64 585.36L1537.57 585.36L1531.13 572.43L1554.38 525.53"/><path fill="#00AE9C" fill-rule="evenodd" d="M1507.98 525.53L1517.95 545.47L1498.01 545.47L1507.930 565.42L1508.03 565.42L1527.83 525.53L1547.82 525.53L1517.95 585.36L1497.91 585.36L1468.14 525.53L1507.98 525.53"/></svg>`;
 
 /* ---------------- utilidades ---------------- */
@@ -460,6 +462,11 @@ function parseNum(v){
 }
 const eanKey = s => String(s||'').replace(/\D/g,'').replace(/^0+/,'');
 /* tira os zeros da frente (o ERP manda 000000000610101324 → 610101324; etiqueta 000000011802 → 11802) */
+/* aviso na contagem quando a lista de produtos deste aparelho está incompleta (internet fraca ou limite do banco) */
+function avisoLista(){ const el=$('#listaInc'); if(!el||!S.inv) return; const tot=Number(S.inv.totalProdutos)||0, tem=S.produtos.filter(p=>!p.novo).length;
+  if(!S.prodChegou){ el.hidden=false; el.innerHTML='⏳ Carregando a lista de produtos…'; return; }
+  if(tot && tem<tot){ el.hidden=false; el.innerHTML=`⚠ <b>Lista incompleta neste aparelho:</b> ${fmt(tem)} de ${fmt(tot)} produtos carregados. Os bipes dos produtos que faltam vão dar "não encontrado". ${S.cota?'O banco atingiu o limite diário — volta a carregar quando o limite renovar.':'Confira a internet e toque em Recarregar.'} <button class="lnk" onclick="location.reload()">Recarregar</button>`; return; }
+  el.hidden=true; }
 const semZeros = s => String(s??'').trim().replace(/^0+(?=.)/,'');
 /* ---------- caixa fechada (DUN-14 / GTIN-14) ----------
    1º dígito (1 a 8) = indicador da embalagem; os 12 seguintes = código da unidade sem o dígito final;
@@ -603,20 +610,20 @@ const Store = {
     return this.get(col,id);
   },
   async set(col,id,data){
-    if(this.mode==='cloud'){ this.fs.collection(col).doc(id).set(data,{merge:true}).catch(e=>toast('Erro ao salvar: '+e.code,true)); return id; }
+    if(this.mode==='cloud'){ this.fs.collection(col).doc(id).set(data,{merge:true}).catch(e=>{ if(!erroBanco(e)) toast('Erro ao salvar: '+e.code,true); }); return id; }
     const db=this._db(); db[col]=db[col]||{}; db[col][id]={...(db[col][id]||{}),...data}; this._save(); this._emit(col); return id;
   },
   async add(col,data){
-    if(this.mode==='cloud'){ const ref=this.fs.collection(col).doc(); ref.set(data).catch(e=>toast('Erro ao salvar: '+e.code,true)); return ref.id; } // sem await: funciona offline
+    if(this.mode==='cloud'){ const ref=this.fs.collection(col).doc(); ref.set(data).catch(e=>{ if(!erroBanco(e)) toast('Erro ao salvar: '+e.code,true); }); return ref.id; } // sem await: funciona offline
     return this.set(col,uid(),data);
   },
   async del(col,id){
-    if(this.mode==='cloud'){ this.fs.collection(col).doc(id).delete().catch(e=>toast('Erro ao excluir: '+e.code,true)); return; }
+    if(this.mode==='cloud'){ this.fs.collection(col).doc(id).delete().catch(e=>{ if(!erroBanco(e)) toast('Erro ao excluir: '+e.code,true); }); return; }
     const db=this._db(); if(db[col]) delete db[col][id]; this._save(); this._emit(col);
   },
   async addMany(col,arr,onProg){
     if(this.mode==='cloud'){
-      for(let i=0;i<arr.length;i+=400){ const b=this.fs.batch(); arr.slice(i,i+400).forEach(d=>b.set(this.fs.collection(col).doc(),d)); await b.commit(); onProg&&onProg(Math.min(i+400,arr.length)); }
+      for(let i=0;i<arr.length;i+=400){ const b=this.fs.batch(); arr.slice(i,i+400).forEach(d=>b.set(this.fs.collection(col).doc(),d)); try{ await b.commit(); }catch(e){ erroBanco(e); throw e; } onProg&&onProg(Math.min(i+400,arr.length)); }
       return;
     }
     const db=this._db(); db[col]=db[col]||{}; arr.forEach(d=>db[col][uid()]=d); this._save(); this._emit(col);
@@ -632,7 +639,7 @@ const Store = {
         un=q.onSnapshot({includeMetadataChanges:true},s=>cb(s.docs.map(d=>({id:d.id,...d.data()})),s.docs.filter(d=>d.metadata.hasPendingWrites).length), async e=>{ console.error(e); if(!vivo) return;
           // sem permissão logo ao entrar = vínculo do aparelho com a empresa ainda sendo gravado: refaz o vínculo e tenta de novo, sem assustar o usuário
           if(e.code==='permission-denied' && tent<3 && S.empresa){ tent++; LS.del('cvinv_mb'); try{ await garantirMembro(S.empresa.id,S.empresa.codigo); }catch(x){} setTimeout(()=>{ if(vivo) sub(); },1200*tent); return; }
-          toast('Erro de sincronização'+(ehMaster()?': '+e.code:''),true); }); };
+          if(erroBanco(e)) return; toast('Erro de sincronização'+(ehMaster()?': '+e.code:''),true); }); };
       sub(); return ()=>{ vivo=false; if(un) un(); };
     }
     const s={cb,field,val}; (this.subs[col]=this.subs[col]||[]).push(s);
@@ -640,7 +647,7 @@ const Store = {
     return ()=>{ this.subs[col]=(this.subs[col]||[]).filter(x=>x!==s); };
   },
   watchDoc(col,id,cb){
-    if(this.mode==='cloud') return this.fs.collection(col).doc(id).onSnapshot(d=>cb(d.exists?{id:d.id,...d.data()}:null));
+    if(this.mode==='cloud') return this.fs.collection(col).doc(id).onSnapshot(d=>cb(d.exists?{id:d.id,...d.data()}:null),e=>erroBanco(e));
     const s={cb:rows=>cb(rows.find(r=>r.id===id)||null)}; (this.subs[col]=this.subs[col]||[]).push(s);
     setTimeout(()=>s.cb(this._rows(col)),0);
     return ()=>{ this.subs[col]=(this.subs[col]||[]).filter(x=>x!==s); };
@@ -881,7 +888,7 @@ document.addEventListener('click',ev=>{
   document.body.appendChild(o);
 },true);
 window.addEventListener('unhandledrejection',ev=>{ const m=(ev.reason&&ev.reason.message)||String(ev.reason||''); if(/Falha ao carregar|firebase|Failed to fetch|aborted/i.test(m)) return; console.error(ev.reason); toast('Algo deu errado: '+m,true); });
-function render(){ if(S.view!=='acesso') document.body.classList.remove('hero-on'); modeBar(); telaAcesa(S.view==='contar'); const r=(V[S.view]||V.empresas)(); abasGestor(); return r; }
+function render(){ if(S.view!=='acesso') document.body.classList.remove('hero-on'); modeBar(); telaAcesa(S.view==='contar'); const r=(V[S.view]||V.empresas)(); abasGestor(); avisoLista(); return r; }
 /* ---------- abas do gestor ----------
    Painel, divergências, resultado, lançamentos, produtos, atividades, etiquetas e planilha ficam numa barra de abas
    fixa logo abaixo do topo. Trocar de aba não empilha telas: "voltar" sai do gestor. */
@@ -1042,12 +1049,12 @@ V.inventarios = async ()=>{
     await excluirInventarios(invs); toast(invs.length+' inventário(s) excluído(s)'); V.inventarios(); };
 };
 function openInv(inv,next='invhome'){
-  clearSubs(); S.inv=inv; S.produtos=[]; S.lanc=[]; S.cad=[]; S.reserva=null; S.reservaP=null; indexProdutos(); if(inv.reservaN) setTimeout(carregarReserva,500);
+  clearSubs(); S.inv=inv; S.produtos=[]; S.prodChegou=false; S.lanc=[]; S.cad=[]; S.reserva=null; S.reservaP=null; indexProdutos(); if(inv.reservaN) setTimeout(carregarReserva,500);
   const P='inventarios/'+inv.id;
   S.unsub.push(Store.watchDoc('inventarios',inv.id,d=>{ if(!d) return; const old=S.inv; S.inv=d;
     if(S.view==='contar' && S.rodada && d.rodadas['r'+S.rodada]!=='aberta'){ toast('O gestor encerrou a '+rn(S.rodada)); stopScanner(); S.view='invhome'; S.stack=S.stack.filter(v=>v!=='contar'); render(); return; }
     if(['gestor','confronto','resultado','invhome'].includes(S.view) && JSON.stringify(old)!==JSON.stringify(d)) render(); }));
-  S.unsub.push(Store.watch(P+'/produtos',rows=>{ S.produtos=rows; indexProdutos(); refreshLive(); agendaImagens(); }));
+  S.unsub.push(Store.watch(P+'/produtos',rows=>{ S.produtos=rows; S.prodChegou=true; indexProdutos(); refreshLive(); agendaImagens(); avisoLista(); }));
   S.cad=[]; S.unsub.push(Store.watch(P+'/cadastro',rows=>{ S.cad=rows; if(S.view==='resultado' && S.tabRes==='cad') V.resultado_refresh(); }));
   S.unsub.push(startLancWatch());
   go(next);
@@ -1114,6 +1121,7 @@ V.contar = ()=>{
   const lista3 = r===3 ? `<div class="card"><div class="sec-title"><h2>Itens para recontar</h2><span class="badge b-warn" id="c3n"></span></div>
     <div class="sub">Conte a quantidade total de cada item na loja inteira. Se não encontrar, registre zero.</div><div id="l3" style="margin-top:8px"></div></div>`:'';
   $('#app').innerHTML=`<div class="stack">
+    <div class="listaInc" id="listaInc" hidden></div>
     <div class="row" style="gap:8px">
       <div class="seg" id="seg"><button data-m="qtd" class="${modo==='qtd'?'on':''}">Bipar + quantidade</button><button data-m="um" class="${modo==='um'?'on':''}">Cada bipe = 1</button></div>
       <label class="small muted chk" id="autoW" ${modo==='um'?'hidden':''}><input type="checkbox" id="auto" ${auto?'checked':''}> Confirmar ao bipar o próximo</label><label class="small muted chk"><input type="checkbox" id="azoom" ${LS.get('cvinv_autozoom',false)?'checked':''}> Zoom automático</label>
@@ -1356,6 +1364,12 @@ function quem(){ return (S.sess&&S.sess.nome)||(S.me&&S.me.nome)||S.contador||'?
 /* ---------- lixeira ----------
    Excluir empresa ou inventário NÃO apaga do banco: marca excluido:true (quem, quando, se foi a empresa ou a Cultivve).
    Some de todas as listas do app; só a Cultivve vê na Lixeira e pode restaurar ou apagar definitivamente. */
+/* ---------- limite diário do Firebase (plano gratuito Spark: 50 mil leituras e 20 mil gravações por dia) ----------
+   Quando estoura, o banco para de entregar e de gravar dados até o limite renovar (meia-noite no horário do Pacífico,
+   por volta das 4h–5h em Brasília). Antes só aparecia "Erro de sincronização"; agora o aviso diz o que é. */
+function erroBanco(e,acao){ console.error(e); if(e && e.code==='resource-exhausted'){ avisoCota(); return true; } return false; }
+function avisoCota(){ if(S.cota) return; S.cota=true; const b=$('#cotaBar'); if(!b) return; b.hidden=false;
+  b.innerHTML=`<b>⚠ O banco de dados atingiu o limite diário gratuito.</b> Até o limite renovar (por volta das 4h–5h da manhã, horário de Brasília), produtos e lançamentos podem não carregar neste aparelho e o que for lançado fica guardado só aqui. ${ehMaster()?'Para não depender disso, ative o plano Blaze no console do Firebase.':'Avise a Cultivve.'} <button class="lnk" onclick="this.parentElement.hidden=true">Fechar</button>`; }
 const COL_LIXEIRA=['inventarios','empresas'];
 { const _l=Store.list.bind(Store), _w=Store.watch.bind(Store);
   Store.listAll=_l;
